@@ -1,9 +1,9 @@
 using PiArena.Server.Game.Config;
+using PiArena.Server.Game.Loop;
 using PiArena.Server.Hubs;
 
-var builder = WebApplication.CreateBuilder(args);
 
-builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddJsonFile(
     Path.Combine(builder.Environment.ContentRootPath, "../../config/gamesettings.json"),
@@ -16,6 +16,7 @@ builder.Services.Configure<GameSettings>(
 );
 
 builder.Services.AddSignalR();
+builder.Services.AddHostedService<GameLoop>();
 
 var app = builder.Build();
 app.MapHub<GameHub>("/gamehub");

@@ -1,17 +1,21 @@
-using Microsoft.AspNetCore.SignalR;                                                                                                               
-        
+using Microsoft.AspNetCore.SignalR;
+using Microsoft.Extensions.Options;
+using PiArena.Server.Game.Config;
+
 namespace PiArena.Server.Hubs;                                                                                                                    
 
 /// <summary>Hub managing real-time game connections.</summary>                                                                                   
-public class GameHub : Hub
+public class GameHub(IOptions<GameSettings> options) : Hub
 {
-    public override async Task OnConnectedAsync()                                                                                                 
+    private readonly GameSettings _settings = options.Value;
+    public override async Task OnConnectedAsync()
     {
-        await base.OnConnectedAsync();                                                                                                            
-    }    
+        await Clients.Caller.SendAsync("Connected", $"Tick Rate {_settings.TickRateMs}ms");
+        await base.OnConnectedAsync();
+    }
 
-    public override async Task OnDisconnectedAsync(Exception? exception)                                                                          
+    public override async Task OnDisconnectedAsync(Exception? exception)
     {
-        await base.OnDisconnectedAsync(exception);                                                                                                
-    }    
+        await base.OnDisconnectedAsync(exception);
+    }
 }
